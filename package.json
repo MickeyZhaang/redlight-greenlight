@@ -1,0 +1,30 @@
+{
+  "name": "project",
+  "private": true,
+  "version": "0.0.0",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "packageManager": "npm@11.21.3",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently --names web,api --prefix-colors green,blue \"npm run dev:web\" \"npm run dev:api\"",
+    "dev:web": "npm run dev --workspace @project/web",
+    "dev:api": "npm run dev --workspace @project/api",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "oxlint apps"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "oxlint": "^1.97.0",
+    "prettier": "^3.10.2"
+  }
+}
